@@ -30,7 +30,9 @@ export function Hero() {
               className="object-cover"
             />
           </div>
-          <p className="font-mono text-sm text-accent sm:text-base">{profile.role}</p>
+          <p className="font-mono text-lg font-semibold tracking-tight text-accent sm:text-xl lg:text-xl">
+            {profile.role}
+          </p>
         </div>
 
         <div className="flex flex-col gap-6 md:pt-2">
@@ -41,6 +43,8 @@ export function Hero() {
             {profile.name}
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted text-pretty sm:text-lg">
+            {profile.introGreeting}
+            <br />
             {profile.intro}
           </p>
         </div>

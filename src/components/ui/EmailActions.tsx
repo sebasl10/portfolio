@@ -5,14 +5,12 @@ import { LuCheck, LuCopy, LuSend } from "react-icons/lu";
 
 type Props = {
   email: string;
-  /** "lg" for the hero block, "sm" for the footer. */
   size?: "sm" | "lg";
 };
 
 /**
  * The address in plain text, plus two distinct actions: copy it, or open a
- * compose window. Both are icon-only buttons with aria-labels — the address
- * next to them already says what they act on.
+ * compose window.
  */
 export function EmailActions({ email, size = "lg" }: Props) {
   const [copied, setCopied] = useState(false);
@@ -28,8 +26,6 @@ export function EmailActions({ email, size = "lg" }: Props) {
     try {
       await navigator.clipboard.writeText(email);
     } catch {
-      // Needs a secure context and can be blocked by permissions; there is
-      // nothing useful to show if it fails, so leave the button alone.
       return;
     }
 

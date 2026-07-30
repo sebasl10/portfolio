@@ -28,6 +28,7 @@ export type TechSlug =
   | "git"
   | "github"
   | "pydanticai"
+  | "ollama"
   | "docker"
   | "vscode";
 

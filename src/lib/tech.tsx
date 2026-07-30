@@ -11,7 +11,7 @@ import {
   SiMongodb,
   SiMysql,
   SiNextdotjs,
-  SiOpenjdk,
+  SiOllama,
   SiPhp,
   SiPostgresql,
   SiPydantic,
@@ -21,6 +21,7 @@ import {
   SiTailwindcss,
   SiTypescript,
 } from "react-icons/si";
+import { FaJava } from "react-icons/fa6";
 import { VscVscode } from "react-icons/vsc";
 import type { TechSlug } from "./types";
 
@@ -62,7 +63,7 @@ export const TECH: Record<TechSlug, TechMeta> = {
   javascript: { label: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
   typescript: { label: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
   php: { label: "PHP", Icon: SiPhp, color: "#8993BE" },
-  java: { label: "Java", Icon: SiOpenjdk, color: "#F89820" },
+  java: { label: "Java", Icon: FaJava, color: "#F89820" },
   // C++ and CSS ship very dark brand blues/purples (2.3:1 and 2.0:1 on our
   // surface). These are the official hues lightened to stay legible.
   cpp: { label: "C++", Icon: SiCplusplus, color: "#659AD2" },
@@ -88,6 +89,9 @@ export const TECH: Record<TechSlug, TechMeta> = {
   git: { label: "Git", Icon: SiGit, color: "#F05032" },
   github: { label: "GitHub", Icon: SiGithub, color: "#E8EAF0" },
   pydanticai: { label: "Pydantic AI", Icon: SiPydantic, color: "#E520E9" },
+  // Ollama's mark is solid black — same treatment as the other monochrome
+  // brands above (Next.js, Symfony, GitHub).
+  ollama: { label: "Ollama", Icon: SiOllama, color: "#E8EAF0" },
   docker: { label: "Docker", Icon: SiDocker, color: "#2496ED" },
   vscode: { label: "VS Code", Icon: VscVscode, color: "#007ACC" },
 };
