@@ -1,13 +1,10 @@
 import type { ReactNode } from "react";
 
 type Props = {
-  /** Two-digit index, e.g. "01". Sets the editorial rhythm down the page. */
   number?: string;
   children: ReactNode;
   description?: string;
-  /** Rendered on the right, e.g. an "All projects" link. */
   action?: ReactNode;
-  /** Defaults to h2; pass "h1" for page titles. */
   as?: "h1" | "h2";
 };
 

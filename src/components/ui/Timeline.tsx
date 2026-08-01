@@ -12,11 +12,11 @@ export function Timeline({ entries, headingLevel: Heading = "h3" }: Props) {
     <ol className="flex flex-col">
       {entries.map((entry, i) => (
         <li key={`${entry.org}-${entry.title}`} className="relative flex gap-5 pb-10 last:pb-0">
-          {/* Rail + node. The rail stops at the last entry so it does not
-              dangle past the final item. */}
-          <div className="flex flex-col items-center" aria-hidden>
-            <span className="mt-1.5 size-2.5 shrink-0 rounded-full border-2 border-accent bg-bg" />
-            {i < entries.length - 1 ? <span className="w-px flex-1 bg-border" /> : null}
+          <div className="relative flex w-2.5 flex-col items-center" aria-hidden>
+            <span className="relative z-10 mt-1.5 size-2.5 shrink-0 rounded-full border-2 border-accent bg-bg" />
+            {i < entries.length - 1 ? (
+              <span className="absolute left-1/2 top-4 bottom-[-2.875rem] w-px -translate-x-1/2 bg-border" />
+            ) : null}
           </div>
 
           <div className="flex flex-1 flex-col gap-2 pb-1">

@@ -69,7 +69,6 @@ export function EmailActions({ email, size = "lg" }: Props) {
         <LuSend aria-hidden className={iconSize} />
       </a>
 
-      {/* Announced without moving focus. */}
       <span aria-live="polite" className="sr-only">
         {copied ? "Email address copied to clipboard" : ""}
       </span>

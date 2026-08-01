@@ -12,8 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1 : 0.8,
   }));
 
-  // Project routes come straight from the data file, so a new project is
-  // indexed without touching this.
   const projectRoutes = projects.map((project) => ({
     url: `${siteUrl}/projects/${project.slug}`,
     lastModified,

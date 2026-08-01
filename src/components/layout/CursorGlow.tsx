@@ -4,11 +4,6 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * A soft cyan halo trailing the pointer.
- *
- * Deliberately bypasses React state: position updates happen straight on the
- * DOM node inside a rAF loop, so moving the mouse never triggers a render.
- * Mounts only for fine pointers (a touch device has no hover cursor to follow)
- * and only when the user has not asked for reduced motion.
  */
 export function CursorGlow() {
   const [enabled, setEnabled] = useState(false);
@@ -21,7 +16,6 @@ export function CursorGlow() {
     const sync = () => setEnabled(finePointer.matches && !reducedMotion.matches);
     sync();
 
-    // A user can plug in a mouse or flip the motion setting mid-session.
     finePointer.addEventListener("change", sync);
     reducedMotion.addEventListener("change", sync);
     return () => {
@@ -36,7 +30,6 @@ export function CursorGlow() {
     const node = glowRef.current;
     if (!node) return;
 
-    // Start off-screen so the halo does not flash at 0,0 before the first move.
     let targetX = -9999;
     let targetY = -9999;
     let currentX = targetX;
@@ -49,8 +42,6 @@ export function CursorGlow() {
       targetY = event.clientY;
 
       if (!visible) {
-        // Jump to the pointer on the first move instead of gliding in from
-        // off-screen, then fade in.
         currentX = targetX;
         currentY = targetY;
         visible = true;
@@ -64,7 +55,6 @@ export function CursorGlow() {
     };
 
     const tick = () => {
-      // Exponential easing gives the halo a little lag behind the cursor.
       currentX += (targetX - currentX) * 0.14;
       currentY += (targetY - currentY) * 0.14;
       node.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;

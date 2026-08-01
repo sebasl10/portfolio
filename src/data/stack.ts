@@ -1,6 +1,5 @@
 import type { TechCategory } from "@/lib/types";
 
-/** Keep only what you would be comfortable being interviewed on. */
 export const stack: TechCategory[] = [
   {
     name: "Languages",

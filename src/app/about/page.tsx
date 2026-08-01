@@ -13,15 +13,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    // max-w-3xl rather than the 5xl used on Home/Projects: this page is a
-    // single text-heavy column (bio + timelines), not a wide grid. At 5xl the
-    // header and bio (capped narrower for readability) looked stranded on the
-    // left of a much wider box while the timelines stretched to fill it,
-    // reading as off-center. One consistent measure fixes that.
     <div className="mx-auto flex max-w-3xl flex-col gap-20 px-5 py-12 sm:px-8 sm:py-20">
-      {/* Portrait sits beside the name and short facts only — never beside the
-          long bio, which used to leave a tall empty column under the photo.
-          The paragraphs then run full width at a comfortable measure. */}
       <header className="flex flex-col gap-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
           <Image
@@ -45,8 +37,6 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* No max-width here anymore — the page container above already caps
-            the whole column at the same measure. */}
         <div className="flex flex-col gap-4">
           {profile.bio.map((paragraph) => (
             <p key={paragraph} className="text-base leading-relaxed text-muted text-pretty">
