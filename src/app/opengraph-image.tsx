@@ -5,11 +5,6 @@ export const alt = `${profile.name} — ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/**
- * Social preview card. Rendered at build time with the system font stack —
- * next/og cannot use next/font, and fetching a font file here would add a
- * network dependency to the build for very little visual gain.
- */
 export default function OpengraphImage() {
   return new ImageResponse(
     (

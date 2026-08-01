@@ -1,31 +1,26 @@
 import type { SocialLink } from "@/lib/types";
 
-/**
- * PLACEHOLDER CONTENT — replace every field marked TODO with your own.
- * Nothing else on the site hardcodes this information.
- */
 export const profile = {
   name: "Sebastian Linares",
-  // Shown under the portrait in the hero. Keep it short and concrete.
   role: "Fullstack & AI Developer",
-  // Used for meta descriptions and social previews, not shown on the page.
   tagline:
     "I build web applications end to end — from the interface people touch to the data model underneath.",
-  // The hero paragraph, to the right of the portrait.
+  introGreeting: "Hi, I'm Sebastian !",
   intro:
-    "I'm a fullstack developer working across web applications and AI systems. I like the part of the job where a vague requirement turns into a working system, and I care about the details that survive contact with real users: performance, error states, and interfaces that make sense without a manual.",
-  // Longer version, About page only.
+    "I'm a full-stack developer and AI enthusiast in my final year of Computer Engineering at INSA Lyon. I love turning real needs into applications that make people's lives easier, and I bring that same mindset to AI, exploring how it can improve a company's processes and help build systems that truly fit those needs.",
   bio: [
-    "TODO — Replace this paragraph with your story. Where you started, what pulled you into development, and what you have been building since.",
-    "TODO — Second paragraph: how you work. The kind of problems you enjoy, the tools you reach for, how you approach a codebase you did not write.",
-    "TODO — Third paragraph: where you are heading. What you want to work on next, and what kind of team you are looking for.",
+    "I'm originally from Colombia. I moved to France to pursue my studies in Computer Engineering, and I have been living here for almost five years. I also spent five months in Spain as part of an Erasmus program at UPM in Madrid.",
+    "I enjoy building full-stack web projects where I get to shape the whole picture: UI/UX, databases, and services. This interest goes beyond my coursework: I'm involved in student life at INSA, where I started as a member of the Student IT Association, building applications for campus life. I'm now an IT consultant at ETIC, INSA's junior enterprise, working on real projects for real clients. These experiences taught me how to work with clients who don't have a technical background, translating their needs into IT solutions that actually work for them.",
+    "My current internship got me interested in AI solutions for businesses: identifying which processes in a company can be improved or automated through AI systems, and designing them using multi-agent architectures, persistent memory, tool use, skills, and RAG, among other techniques.",
+    "I speak four languages: Spanish (native), English (C1), French (C1) and Portuguese (B1). I have lived in France, Spain and Colombia, and I love traveling to new places and learning about different cultures.",
+    "If I'm not coding, you can find me in the gym, playing football, or reading at the park.",
   ],
-  location: "TODO — City, Country",
+  location: "Lyon, France",
 
   email: "juanselindel@gmail.com",
-  githubUrl: "https://github.com/TODO",
-  linkedinUrl: "https://www.linkedin.com/in/TODO",
-  resumeUrl: "/cv/sebastian-linares-cv.pdf",
+  githubUrl: "https://github.com/sebasl10",
+  linkedinUrl: "https://www.linkedin.com/in/sebastian-linares-delgado/",
+  resumeUrl: "/cv/cv.pdf",
 
   avatar: "/photo.png",
   avatarAlt: "Portrait of Sebastian Linares",

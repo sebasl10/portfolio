@@ -7,7 +7,6 @@ import type { Project, TechSlug } from "@/lib/types";
 
 type Props = {
   projects: Project[];
-  /** Tech slugs offered as filters, in display order. */
   filters: TechSlug[];
 };
 
@@ -23,9 +22,6 @@ export function ProjectGrid({ projects, filters }: Props) {
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Toggle buttons rather than a radiogroup: a radiogroup would promise
-          arrow-key navigation and a roving tabindex, which these do not have.
-          aria-pressed describes what actually happens. */}
       <div aria-label="Filter projects by technology" className="flex flex-wrap gap-2">
         <FilterChip
           label="All"
@@ -48,7 +44,6 @@ export function ProjectGrid({ projects, filters }: Props) {
         })}
       </div>
 
-      {/* Announced politely so filtering is perceivable without sight. */}
       <p aria-live="polite" className="sr-only">
         {visible.length} {visible.length === 1 ? "project" : "projects"} shown
       </p>
@@ -61,8 +56,6 @@ export function ProjectGrid({ projects, filters }: Props) {
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((project, i) => (
             <li key={project.slug}>
-              {/* These cards follow the page h1 directly, with no section
-                  heading between, so they are h2 here. */}
               <ProjectCard
                 project={project}
                 priority={i < 3}

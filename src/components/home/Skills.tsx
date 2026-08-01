@@ -2,10 +2,6 @@ import { getTech } from "@/lib/tech";
 import { stack } from "@/data/stack";
 import type { TechSlug } from "@/lib/types";
 
-/**
- * Skills gets real room: large brand-coloured logos on their own tiles, four
- * category rows separated by hairlines rather than boxed into cards.
- */
 export function Skills() {
   return (
     <div className="flex flex-col divide-y divide-border">
@@ -14,9 +10,6 @@ export function Skills() {
           <h3 className="font-display text-xl font-semibold tracking-tight md:pt-1">
             {category.name}
           </h3>
-          {/* A fixed grid rather than flex-wrap: eight columns fits the whole
-              Languages row on desktop, and the columns line up across every
-              category instead of each one wrapping at its own point. */}
           <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-8">
             {category.items.map((slug) => (
               <li key={slug}>

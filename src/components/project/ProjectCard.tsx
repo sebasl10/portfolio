@@ -6,21 +6,11 @@ import type { Project } from "@/lib/types";
 
 type Props = {
   project: Project;
-  /** Set on cards rendered above the fold. */
   priority?: boolean;
-  /**
-   * The card title's level depends on what precedes it: h3 under the home
-   * page's "Selected work" h2, but h2 on /projects where the cards sit
-   * directly beneath the page h1.
-   */
   headingLevel?: "h2" | "h3";
   className?: string;
 };
 
-/**
- * The entire card is one anchor, so keyboard users get a single stop and
- * screen readers announce one link rather than a pile of nested controls.
- */
 export function ProjectCard({
   project,
   priority = false,
@@ -37,8 +27,6 @@ export function ProjectCard({
           src={project.image}
           alt={project.imageAlt}
           fill
-          // Two columns from the sm breakpoint up, so never more than half the
-          // viewport on tablet and above.
           sizes="(min-width: 1024px) 42vw, (min-width: 640px) 50vw, 100vw"
           priority={priority}
           loading={priority ? undefined : "lazy"}

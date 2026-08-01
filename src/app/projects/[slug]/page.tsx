@@ -10,7 +10,6 @@ import type { Project } from "@/lib/types";
 
 type Params = { slug: string };
 
-/** Pre-renders every project at build time; unknown slugs 404. */
 export function generateStaticParams(): Params[] {
   return projects.map(({ slug }) => ({ slug }));
 }

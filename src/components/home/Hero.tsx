@@ -14,12 +14,8 @@ const links = [
 export function Hero() {
   return (
     <section aria-labelledby="hero-name" className="flex flex-col gap-10">
-      {/* Portrait and role on the left, name and description on the right.
-          Stacks to a single column below md. */}
       <div className="grid gap-8 md:grid-cols-[minmax(15rem,18rem)_1fr] md:gap-12">
         <div className="flex flex-col gap-5">
-          {/* Capped on mobile so the portrait does not run the full bleed and
-              push everything else below the fold. */}
           <div className="relative aspect-square w-full max-w-[16rem] overflow-hidden rounded-2xl border border-border bg-surface md:max-w-none">
             <Image
               src={profile.avatar}
@@ -30,7 +26,9 @@ export function Hero() {
               className="object-cover"
             />
           </div>
-          <p className="font-mono text-sm text-accent sm:text-base">{profile.role}</p>
+          <p className="font-mono text-lg font-semibold tracking-tight text-accent sm:text-xl lg:text-xl">
+            {profile.role}
+          </p>
         </div>
 
         <div className="flex flex-col gap-6 md:pt-2">
@@ -41,12 +39,13 @@ export function Hero() {
             {profile.name}
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted text-pretty sm:text-lg">
+            {profile.introGreeting}
+            <br />
             {profile.intro}
           </p>
         </div>
       </div>
 
-      {/* Contact row: profile links, the email block, then the About CTA. */}
       <div className="flex flex-wrap items-center gap-3 border-t border-border pt-8">
         {links.map(({ label, href, Icon }) => (
           <a

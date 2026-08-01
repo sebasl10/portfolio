@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  // Newest first, so the most representative work leads.
   const sorted = [...projects].sort((a, b) => b.year - a.year);
 
   return (

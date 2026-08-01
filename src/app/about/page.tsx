@@ -13,10 +13,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-20 px-5 py-12 sm:px-8 sm:py-20">
-      {/* Portrait sits beside the name and short facts only — never beside the
-          long bio, which used to leave a tall empty column under the photo.
-          The paragraphs then run full width at a comfortable measure. */}
+    <div className="mx-auto flex max-w-3xl flex-col gap-20 px-5 py-12 sm:px-8 sm:py-20">
       <header className="flex flex-col gap-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
           <Image
@@ -40,7 +37,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="flex max-w-3xl flex-col gap-4">
+        <div className="flex flex-col gap-4">
           {profile.bio.map((paragraph) => (
             <p key={paragraph} className="text-base leading-relaxed text-muted text-pretty">
               {paragraph}

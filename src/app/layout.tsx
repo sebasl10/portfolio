@@ -13,7 +13,6 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-bricolage",
   display: "swap",
-  // The display face renders above the fold on every page.
   preload: true,
 });
 
@@ -55,7 +54,6 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Matches --bg so the browser chrome never clashes with the page.
   themeColor: "#14161f",
 };
 

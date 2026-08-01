@@ -3,11 +3,9 @@ import type { TechSlug } from "@/lib/types";
 
 type Props = {
   slug: TechSlug;
-  /** "sm" for dense card footers, "md" for detail pages and timelines. */
   size?: "sm" | "md";
 };
 
-/** Small labelled chip. Icons carry their real brand colour. */
 export function TechPill({ slug, size = "sm" }: Props) {
   const { label, Icon, color, selfColored } = getTech(slug);
   const isSmall = size === "sm";
@@ -28,10 +26,6 @@ export function TechPill({ slug, size = "sm" }: Props) {
   );
 }
 
-/**
- * Icon-only badge for project card footers. The label stays available to
- * assistive tech and as a hover tooltip.
- */
 export function TechIcon({ slug }: { slug: TechSlug }) {
   const { label, Icon, color, selfColored } = getTech(slug);
 

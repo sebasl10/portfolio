@@ -19,8 +19,6 @@ export function Nav() {
         aria-label="Main"
         className="mx-auto flex h-20 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8"
       >
-        {/* whitespace-nowrap + a smaller mobile size: at 390px the desktop
-            size wrapped onto two lines and collided with the links. */}
         <Link
           href="/"
           className="font-display whitespace-nowrap text-base font-semibold tracking-tight transition-colors duration-200 hover:text-accent sm:text-xl lg:text-2xl"
@@ -31,7 +29,6 @@ export function Nav() {
 
         <ul className="flex items-center gap-0.5 sm:gap-2">
           {links.map((link) => {
-            // "/" must match exactly or it would light up on every route.
             const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
 
             return (

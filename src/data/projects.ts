@@ -1,15 +1,5 @@
 import type { Project } from "@/lib/types";
 
-/**
- * PLACEHOLDER PROJECTS — replace with your own work.
- *
- * Adding a project is a single edit here: append an object, drop a screenshot
- * at public/projects/<slug>.png, and it appears in the grid, the detail route,
- * the tech filter and the sitemap automatically.
- *
- * Write each one as context → problem → solution → outcome. Recruiters skim
- * feature lists; they read stories about decisions.
- */
 export const projects: Project[] = [
   {
     slug: "task-flow",
@@ -110,5 +100,4 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-/** Tech slugs actually used by at least one project — drives the filter UI. */
 export const projectTechSlugs = [...new Set(projects.flatMap((p) => p.tech))];
