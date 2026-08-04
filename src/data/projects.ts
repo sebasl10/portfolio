@@ -1,55 +1,129 @@
+import { list, p, projectImages } from "@/lib/content";
 import type { Project } from "@/lib/types";
 
 export const projects: Project[] = [
   {
-    slug: "task-flow",
-    title: "TaskFlow",
-    summary: "A collaborative task board with real-time updates and offline support.",
-    context:
-      "TODO — Replace with the real brief. Who was this for, what did they need, and what was your role on it? If it was a personal project, say what problem of your own it solved.",
-    problem:
-      "TODO — The hard part. What made this more than CRUD? Concurrency, scale, a gnarly integration, an unclear spec, a performance ceiling?",
-    solution:
-      "TODO — How you solved it, and the two or three decisions you would defend in an interview. Name trade-offs you consciously accepted.",
-    outcome:
-      "TODO — What shipped and what it changed. Numbers if you have them; otherwise what you learned and would do differently.",
-    image: "/projects/task-flow.png",
-    imageAlt: "TaskFlow board view showing columns of task cards",
-    tech: ["nextdotjs", "typescript", "postgresql", "tailwindcss"],
+    slug: "future-check",
+    title: "FutureCheck",
+    summary: "An online test that evaluates users's ability to anticipate and shape their future.",
+    context: [
+      p(
+        "I was brought on as a contributor to work on this project by ETIC, INSA Lyon's junior enterprise, alongside one other collaborator. The project was proposed by Fondation 2100, a foresight foundation operating under the aegis of the Fondation CNRS. The goal was to design a web application allowing anyone to assess their ability to anticipate, project themselves into, and act on the future, through a 10-question questionnaire adapted from the GFRI (Global Foresight Readiness Index), with the broader aim of raising public awareness about foresight and its role in everyday decision-making.",
+      ),
+    ],
+    solution: [
+      p(
+        "A web application where visitors go through a guided journey: an introduction and consent screen, a few optional profile questions, then ten questions. At the end, they get a score placed on one of five maturity levels, a downloadable PDF summarizing their result, and a curated set of resources to keep exploring the topic.",
+      ),
+      p("Key features I put in place:"),
+      list([
+        "<strong>Design</strong> : The interface follows Fondation 2100's graphic identity and style guide, so the experience feels consistent with their existing brand.",
+        "<strong>Questionnaire and scoring</strong> : Ten questions with a clean, focused interface designed to be completed in a couple of minutes. The answers are turned into a score and a maturity level",
+        "<strong>Database</strong> : Responses are stored anonymously to help the foundation analyze trends. No IP addresses, no cookies, no tracking, and data is automatically deleted after five years.",
+        "<strong>11 languages</strong> : The whole site is fully translated into French, English, Spanish, Portuguese, Chinese, Japanese, Russian, Arabic, Hebrew, Greek and Swahili.",
+        "<strong>Content Management System (Sveltia CMS)</strong> : the foundation's team can edit the questions, the level descriptions and the resources themselves, through a simple admin interface, with no developer involved and nothing to maintain.",
+        "<strong>Resources section</strong> : hand-picked readings and references by the foundation, matched to the result of the test, so the experience ends with something actionable.",
+        "<strong>A downloadable PDF</strong> : The user can download a personalized summary of their result.",
+        "<strong>Deployment</strong> : The database and the application were deployed on Fondation 2100's OVH infrastructure.",
+      ]),
+    ],
+    outcome: [
+      p(
+        "This was my first project working directly with a client with no technical background. Our main contacts were the directors of Fondation 2100. It pushed me to communicate as an engineer using plain language, translating technical decisions and progress into terms that made sense to them.",
+      ),
+      p("Beyond development, I was responsible for most of the project management:"),
+      list([
+        "<strong>Planning</strong> : I broke the project down into phases (needs scoping, writing the questions and scoring methodology, mockups, development, and deployment), and defined the deliverables, effort estimates, and delivery schedule for each.",
+        "<strong>Team coordination</strong> : I split the tasks with my fellow contributor and organized our workflow.",
+        "<strong>Client communication</strong> : I ran regular meetings with the client to share progress and present intermediate deliverables.",
+        "<strong>Deployment</strong> : Working alongside Fondation 2100's technical director, I learned to deploy an application on OVHCloud.",
+      ]),
+      p(
+        "The client was very satisfied with the result, praising the quality of the work, the speed of our responses, and the attention to detail in every round of revisions.",
+      ),
+    ],
+    images: projectImages("future-check", [
+      "FutureCheck introduction screen with the Fondation 2100 branding, the test overview and the \"Commencer le test\" button",
+      "Optional profile step asking for age range, sector of activity, continent and professional status",
+      "One of the ten questionnaire questions, with five multiple-choice answers and a progress bar",
+      "Results screen showing a circular score gauge, the maturity level and a scale from Émergent to Proactif",
+    ]),
+    tech: ["nextdotjs", "react", "typescript", "mysql", "tailwindcss"],
     featured: true,
-    year: 2025,
+    year: 2026,
     links: {
       demo: "https://example.com",
-      repo: "https://github.com/TODO/task-flow",
+      repo: "https://github.com/diegoaquinoh/2100-public",
     },
   },
   {
-    slug: "pulse-analytics",
-    title: "Pulse Analytics",
-    summary: "A lightweight, privacy-first analytics dashboard for small sites.",
-    context: "TODO — Replace with the real context for this project.",
-    problem: "TODO — What made this technically interesting?",
-    solution: "TODO — Your approach and the decisions behind it.",
-    outcome: "TODO — Result, impact, or lessons learned.",
-    image: "/projects/pulse-analytics.png",
-    imageAlt: "Pulse Analytics dashboard with traffic charts",
-    tech: ["react", "typescript", "mongodb", "docker"],
+    slug: "mtow-fac",
+    title: "MTOW FAC",
+    summary: "A takeoff performance calculator used by Colombian Air Force pilots to determine the maximum takeoff weight of the C-295 aircraft.",
+    context: [
+      p(
+        "A captain of the Colombian Air Force (Fuerza Aérea Colombiana) reached out to me after an aircraft accident within the force brought attention to a fragile part of the pre-flight routine: crews were computing the maximum takeoff weight (MTOW) of the C-295 by hand, reading values off printed performance charts and interpolating between them under time pressure. In aviation, a takeoff computation error does not forgive.",
+      ),
+      p(
+        "He explained the operational problem, and gave me the official performance data and the exact computation methods used by the Air Force for the C-295: FAR-25 performance charts, climb gradient tables, and the CAPS 2017 technical charts issued per aerodrome, per runway, and per QNH range. My job was to turn that material into a tool that was fast enough to be used in the cockpit and faithful enough to be trusted: same inputs, same numbers as the charts, every time.",
+      ),
+      p(
+        "The constraint that shaped every technical decision was that the application is not allowed to be approximately right. It does not model or estimate anything on its own — it reproduces the Air Force's own procedure, including its interpolation rules and its penalties, so that a pilot can cross-check any result against the source chart.",
+      ),
+    ],   
+    solution: [
+      p(
+        "An application the pilot opens, fills in with the conditions of the day, and reads a decision from. The pilot picks the aerodrome, enters the outside air temperature, the pressure altitude, the available runway length and the wind component, and states whether the runway is dry or wet. The application immediately returns the authorized takeoff weight, which factor is limiting it, the required runway length, and the other figures needed to validate the takeoff.",
+      ),
+      p("Key features I put in place:"),
+      list([
+        "<strong>Three takeoff modes</strong> : Normal takeoff (FAR-25, flaps 10°, V2 = 1.23 Vsr), Short field takeoff (flaps T/O 10°, V2 = 1.05 Vsr), and CAPS 2017, which reads directly from the Air Force's technical charts. Each mode has its own data, its own thresholds and its own rules.",
+        "<strong>Calculation engine</strong> : The engine reproduces the manual procedure step by step — interpolation between pressure altitude levels, interpolation over temperature for the required runway and the minimum climb gradient, bilinear interpolation in the climb gradient table, a wet runway penalty, and a weight reduction applied in fixed steps when the required runway exceeds what is available. The final MTOW is the most restrictive of the runway-limited and gradient-limited weights.",
+        "<strong>Limiting factor and operational status</strong> : Beyond the number, the application tells the pilot why the weight is limited — runway, climb gradient, both, or neither — and shows a green / amber / red indicator, including a red flag when the runway deficit becomes critical.",
+        "<strong>CAPS 2017 mode</strong> : A direct lookup, with no interpolation, into the official technical charts, indexed by aerodrome, runway, operation type, QNH range, temperature and wind component. It returns the MTOW, the limiting factor and the V1 / VR / V2 speeds exactly as printed on the chart.",
+        "<strong>Aerodrome database</strong> : About 90 Colombian aerodromes with their ICAO code, elevation and runway length, searchable from a bottom sheet. Selecting one pre-fills the pressure altitude and the available runway.",
+        "<strong>Cascade selector for the technical charts</strong> : The pilot narrows down step by step — ICAO code, then runway, then operation and QNH range — mirroring how the printed binder is navigated.",
+        "<strong>Data extraction from the official spreadsheets</strong> : The charts were delivered as Excel workbooks. I converted them into typed, versioned data tables embedded in the application — around 2,000 chart entries for CAPS mode alone — so lookups are instantaneous and the data cannot drift from the source.",
+        "<strong>Cockpit-oriented interface</strong> : Dark theme, large touch targets, high-contrast readouts, and results laid out so the decisive number is the first thing seen.",
+        "<strong>One codebase, three platforms</strong> : iOS, Android and browser from the same source. In practice it is used as a web application: no installation, no app store, and an update reaching every pilot instantly.",
+        "<strong>Deployment</strong> : Deployed on Vercel as a static web build, connected to the repository so every change is published automatically.",
+      ]),
+    ],
+    outcome: [
+      p(
+        "The captain uses the application on a daily basis. It then spread on its own: first to the pilots of his crew, then to other crews. What used to take several minutes of manual chart reading, with a real risk of error, now takes a few seconds.",
+      ),
+      p("The project shipped in successive versions, each one driven by feedback from actual use:"),
+      list([
+        "<strong>Working from a domain I did not know</strong> : I had no aviation background. Most of the work was reading the Air Force's charts and procedures until I could state the rule precisely enough to encode it — and going back to the pilot whenever a chart was ambiguous, rather than guessing.",
+        "<strong>Faithfulness over cleverness</strong> : In a safety-critical tool, an elegant approximation is a defect. Every value the application produces is traceable to a line of an official chart or to a documented rule, so any result can be verified by hand against the source.",
+        "<strong>Iterating with the user</strong> : The application went from a first version covering normal takeoff, to short field takeoff, then to CAPS 2017 technical charts, followed by several refinements to the wet runway penalty and the chart selection flow. Each iteration came from the pilot using the tool in real conditions.",
+        "<strong>Designing for the actual context of use</strong> : A cockpit is not a desk. That drove the choice of a web application requiring no installation, an interface readable at a glance, and inputs reduced to the strict minimum by pre-filling everything the aerodrome already determines.",
+      ]),
+      p(
+        "Most of my projects, at INSA Lyon or elsewhere, are academic or client work. Building something that active pilots rely on to secure a takeoff is a different kind of responsibility, and it is the project that reminded me most clearly why I chose computer engineering.",
+      ),
+    ],
+    images: projectImages("mtow-fac", [
+      "MTOW FAC dashboard with faculty activity charts",
+      "MTOW FAC dashboard with faculty activity charts",
+    ]),
+    tech: ["nextdotjs", "react", "typescript", "tailwindcss"],
     featured: true,
-    year: 2025,
+    year: 2026,
     links: {
-      repo: "https://github.com/TODO/pulse-analytics",
+      demo: "https://mtow-fac.vercel.app",
+      repo: "https://github.com/sebasl10/mtow-c295",
     },
   },
   {
     slug: "recipe-vault",
     title: "Recipe Vault",
     summary: "A recipe manager with full-text search and shopping-list generation.",
-    context: "TODO — Replace with the real context for this project.",
-    problem: "TODO — What made this technically interesting?",
-    solution: "TODO — Your approach and the decisions behind it.",
-    outcome: "TODO — Result, impact, or lessons learned.",
-    image: "/projects/recipe-vault.png",
-    imageAlt: "Recipe Vault search results page",
+    context: [p("TODO: Replace with the real context for this project.")],
+    solution: [p("TODO: Your approach and the decisions behind it.")],
+    outcome: [p("TODO: Result, impact, or lessons learned.")],
+    images: projectImages("recipe-vault", ["Recipe Vault search results page"]),
     tech: ["react", "typescript", "mysql", "tailwindcss"],
     featured: true,
     year: 2024,
@@ -62,12 +136,10 @@ export const projects: Project[] = [
     slug: "transit-map",
     title: "Transit Map",
     summary: "An interactive map of local transit routes with live arrival times.",
-    context: "TODO — Replace with the real context for this project.",
-    problem: "TODO — What made this technically interesting?",
-    solution: "TODO — Your approach and the decisions behind it.",
-    outcome: "TODO — Result, impact, or lessons learned.",
-    image: "/projects/transit-map.png",
-    imageAlt: "Transit Map showing routes over a city map",
+    context: [p("TODO: Replace with the real context for this project.")],
+    solution: [p("TODO: Your approach and the decisions behind it.")],
+    outcome: [p("TODO: Result, impact, or lessons learned.")],
+    images: projectImages("transit-map", ["Transit Map showing routes over a city map"]),
     tech: ["javascript", "python", "fastapi", "postgresql"],
     featured: false,
     year: 2024,
@@ -78,13 +150,11 @@ export const projects: Project[] = [
   {
     slug: "portfolio-site",
     title: "This Portfolio",
-    summary: "The site you are looking at — a static Next.js build with a data-driven content layer.",
-    context: "TODO — Replace with the real context for this project.",
-    problem: "TODO — What made this technically interesting?",
-    solution: "TODO — Your approach and the decisions behind it.",
-    outcome: "TODO — Result, impact, or lessons learned.",
-    image: "/projects/portfolio-site.png",
-    imageAlt: "Home page of this portfolio",
+    summary: "The site you are looking at: a static Next.js build with a data-driven content layer.",
+    context: [p("TODO: Replace with the real context for this project.")],
+    solution: [p("TODO: Your approach and the decisions behind it.")],
+    outcome: [p("TODO: Result, impact, or lessons learned.")],
+    images: projectImages("portfolio-site", ["Home page of this portfolio"]),
     tech: ["nextdotjs", "typescript", "tailwindcss", "react"],
     featured: false,
     year: 2026,
@@ -100,4 +170,4 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-export const projectTechSlugs = [...new Set(projects.flatMap((p) => p.tech))];
+export const projectTechSlugs = [...new Set(projects.flatMap((project) => project.tech))];
