@@ -3,6 +3,61 @@ import type { Project } from "@/lib/types";
 
 export const projects: Project[] = [
   {
+    slug: "comant-chatbot",
+    title: "Comant Chatbot",
+    summary: "An AI chatbot for CoreTechnologie's internal ticket management tool, letting employees search, explore and analyze tickets through natural language.",
+    context: [
+      p(
+        "For my fourth-year internship in CoreTechnologie, the goal was to add an AI chatbot to Comant, the company's internal ticket management tool. From a single natural-language request, the chatbot had to support three main capabilities: searching tickets in the database using specific filters (project, product, client, assignee, date), performing a semantic search to surface tickets related to a topic described by the user, and returning the results of a requested statistic as a table or an appropriate chart.",
+      ),
+      p(
+        "The whole system had to run on infrastructure the company controlled, which meant relying on an open-source AI model deployed locally rather than an external API.",
+      ),
+    ],
+    solution: [
+      p(
+        "I built a chat interface inside Comant, backed by a dedicated FastAPI service holding all the chatbot logic: user messages are sent to this API, which returns the response.",
+      ),
+      p("Key features I put in place:"),
+      list([
+        "<strong>Multi-agent architecture</strong> : Using PydanticAI, I designed an orchestrator agent that receives the user's message and delegates it to the right specialized agent (filter search, semantic search, statistics, conversational or memory agent).",
+        "<strong>Local model deployment</strong> : The agents run on an AI model deployed locally on the company's servers with Ollama. I evaluated several european open-source models to find the one that performed best on the available hardware while staying within the RAM budget.",
+        "<strong>Agent design</strong> : Each agent has its own system prompt describing its task and a dedicated set of tools to interact with the application's database and the vector database.",
+        "<strong>Text-to-SQL</strong> : The filter search and statistics agents translate natural-language requests into SQL queries, which are then executed against the application's database to retrieve the relevant results.",
+        "<strong>Persistent memory</strong> : A memory agent identifies corrections or clarifications made by users and stores them in a vector database (ChromaDB). At runtime, each agent retrieves the memories that are semantically closest to the current request and injects them into its system prompt to refine its behavior.",
+        "<strong>Semantic search</strong> : I embedded the content of every ticket into ChromaDB, which lets the system find tickets that are semantically close to a topic the user is searching for, beyond simple keyword matching.",
+        "<strong>Dual-layer results display</strong> : Ticket search results and statistics are rendered directly in the application's interface (as tables or charts), while the chat only returns a concise natural-language summary of the results. This allows keeping the conversation readable while the detailed data lives where users expect it.",
+        "<strong>Iterative prompt tuning</strong> : Once real users started using the chatbot, I refined each agent's system prompt with more precise instructions and more relevant examples based on observed failure cases.",
+        "<strong>Modularity</strong> : The architecture was built to make it easy to add new capabilities or new specialized agents later on.",
+      ]),
+    ],
+    outcome: [
+      p(
+        "Employees can now find tickets far faster, using whichever filters or topics they care about, instead of searching manually. Project leads can request statistics directly through the chatbot and get results visualized as tables or charts, which helps them track project progress, monitor time spent by employees, and estimate team efficiency.",
+      ),
+      p(
+        "This project was a deep dive into AI agents, tool use, memory systems, local model deployment, and retrieval-augmented architectures built on vector databases, and into how these pieces come together to automate and simplify real business processes.",
+      ),
+      p(
+        "Working on this project also meant spending time with the people who would actually use it (project leads and support employees who were not developers). Turning their sometimes vague use cases into precise, well-scoped features required asking the right questions and iterating on their feedback, which turned out to be as important as the technical implementation itself.",
+      ),
+      
+      p(
+        "Finally, deploying the model locally with Ollama, was a decision reflected the company's requirement to keep sensitive internal data on its own infrastructure. This gave me hands-on experience with the tradeoffs of self-hosting an LLM versus relying on a SaaS provider, from model selection to resource management.",
+      ),
+    ],
+    images: projectImages("comant-chatbot", [
+      "Comant chatbot interface",
+    ]),
+    tech: ["python", "fastapi", "pydanticai", "ollama", "chromadb", "javascript"],
+    featured: true,
+    year: 2026,
+    links: {
+      demo: "",
+      repo: "",
+    },
+  },
+  {
     slug: "future-check",
     title: "FutureCheck",
     summary: "An online test that evaluates users's ability to anticipate and shape their future.",
@@ -52,7 +107,6 @@ export const projects: Project[] = [
     featured: true,
     year: 2026,
     links: {
-      demo: "https://example.com",
       repo: "https://github.com/diegoaquinoh/2100-public",
     },
   },
@@ -62,13 +116,10 @@ export const projects: Project[] = [
     summary: "A takeoff performance calculator used by Colombian Air Force pilots to determine the maximum takeoff weight of the C-295 aircraft.",
     context: [
       p(
-        "A captain of the Colombian Air Force (Fuerza Aérea Colombiana) reached out to me after an aircraft accident within the force brought attention to a fragile part of the pre-flight routine: crews were computing the maximum takeoff weight (MTOW) of the C-295 by hand, reading values off printed performance charts and interpolating between them under time pressure. In aviation, a takeoff computation error does not forgive.",
+        "A captain of the Colombian Air Force reached out to me after an aircraft accident brought attention to a fragile part of the pre-flight routine: crews were computing the maximum takeoff weight (MTOW) of the C-295 aircraft by hand, reading values off printed performance charts and interpolating between them under time pressure. In aviation, a takeoff computation error does not forgive.",
       ),
       p(
-        "He explained the operational problem, and gave me the official performance data and the exact computation methods used by the Air Force for the C-295: FAR-25 performance charts, climb gradient tables, and the CAPS 2017 technical charts issued per aerodrome, per runway, and per QNH range. My job was to turn that material into a tool that was fast enough to be used in the cockpit and faithful enough to be trusted: same inputs, same numbers as the charts, every time.",
-      ),
-      p(
-        "The constraint that shaped every technical decision was that the application is not allowed to be approximately right. It does not model or estimate anything on its own — it reproduces the Air Force's own procedure, including its interpolation rules and its penalties, so that a pilot can cross-check any result against the source chart.",
+        "He explained the operational problem, and gave me the official performance data and the exact computation methods used by the Air Force for the C-295. My job was to turn that material into a tool that was fast enough to be used in the cockpit and faithful enough to be trusted: same inputs, same numbers as the charts, every time.",
       ),
     ],   
     solution: [
@@ -77,13 +128,10 @@ export const projects: Project[] = [
       ),
       p("Key features I put in place:"),
       list([
-        "<strong>Three takeoff modes</strong> : Normal takeoff (FAR-25, flaps 10°, V2 = 1.23 Vsr), Short field takeoff (flaps T/O 10°, V2 = 1.05 Vsr), and CAPS 2017, which reads directly from the Air Force's technical charts. Each mode has its own data, its own thresholds and its own rules.",
-        "<strong>Calculation engine</strong> : The engine reproduces the manual procedure step by step — interpolation between pressure altitude levels, interpolation over temperature for the required runway and the minimum climb gradient, bilinear interpolation in the climb gradient table, a wet runway penalty, and a weight reduction applied in fixed steps when the required runway exceeds what is available. The final MTOW is the most restrictive of the runway-limited and gradient-limited weights.",
-        "<strong>Limiting factor and operational status</strong> : Beyond the number, the application tells the pilot why the weight is limited — runway, climb gradient, both, or neither — and shows a green / amber / red indicator, including a red flag when the runway deficit becomes critical.",
-        "<strong>CAPS 2017 mode</strong> : A direct lookup, with no interpolation, into the official technical charts, indexed by aerodrome, runway, operation type, QNH range, temperature and wind component. It returns the MTOW, the limiting factor and the V1 / VR / V2 speeds exactly as printed on the chart.",
-        "<strong>Aerodrome database</strong> : About 90 Colombian aerodromes with their ICAO code, elevation and runway length, searchable from a bottom sheet. Selecting one pre-fills the pressure altitude and the available runway.",
-        "<strong>Cascade selector for the technical charts</strong> : The pilot narrows down step by step — ICAO code, then runway, then operation and QNH range — mirroring how the printed binder is navigated.",
-        "<strong>Data extraction from the official spreadsheets</strong> : The charts were delivered as Excel workbooks. I converted them into typed, versioned data tables embedded in the application — around 2,000 chart entries for CAPS mode alone — so lookups are instantaneous and the data cannot drift from the source.",
+        "<strong>Three takeoff modes</strong> : Normal takeoff, Short field takeoff, and CAPS 2017, which reads directly from the Air Force's technical charts. Each mode has its own data, its own thresholds and its own rules.",
+        "<strong>Calculation engine</strong> : The engine reproduces the manual procedure step by step using the official formulas and tables. It is fully typed, versioned, and tested, so the results are always correct and traceable to the source.",
+        "<strong>Limiting factor and operational status</strong> : Beyond the number, the application tells the pilot why the weight is limited (runway, climb gradient, both, or neither) and shows a color indicator.",
+        "<strong>Data extraction from the official spreadsheets</strong> : The charts were delivered as Excel workbooks. I converted them into typed, versioned data tables embedded in the application.",
         "<strong>Cockpit-oriented interface</strong> : Dark theme, large touch targets, high-contrast readouts, and results laid out so the decisive number is the first thing seen.",
         "<strong>One codebase, three platforms</strong> : iOS, Android and browser from the same source. In practice it is used as a web application: no installation, no app store, and an update reaching every pilot instantly.",
         "<strong>Deployment</strong> : Deployed on Vercel as a static web build, connected to the repository so every change is published automatically.",
@@ -93,13 +141,12 @@ export const projects: Project[] = [
       p(
         "The captain uses the application on a daily basis. It then spread on its own: first to the pilots of his crew, then to other crews. What used to take several minutes of manual chart reading, with a real risk of error, now takes a few seconds.",
       ),
-      p("The project shipped in successive versions, each one driven by feedback from actual use:"),
-      list([
-        "<strong>Working from a domain I did not know</strong> : I had no aviation background. Most of the work was reading the Air Force's charts and procedures until I could state the rule precisely enough to encode it — and going back to the pilot whenever a chart was ambiguous, rather than guessing.",
-        "<strong>Faithfulness over cleverness</strong> : In a safety-critical tool, an elegant approximation is a defect. Every value the application produces is traceable to a line of an official chart or to a documented rule, so any result can be verified by hand against the source.",
-        "<strong>Iterating with the user</strong> : The application went from a first version covering normal takeoff, to short field takeoff, then to CAPS 2017 technical charts, followed by several refinements to the wet runway penalty and the chart selection flow. Each iteration came from the pilot using the tool in real conditions.",
-        "<strong>Designing for the actual context of use</strong> : A cockpit is not a desk. That drove the choice of a web application requiring no installation, an interface readable at a glance, and inputs reduced to the strict minimum by pre-filling everything the aerodrome already determines.",
-      ]),
+      p (
+        "This was also a good opportunity for me to work in a domain I did not know. Since I had no aviation background, a big part of the work was reading the Air Force's charts and procedures until I could state the rule precisely enough to encode it, and going back to the pilot whenever a chart was ambiguous, rather than guessing."
+      ),
+      p(
+        "The project was a reminder that software engineering is not just about writing code. It is about understanding the problem, the context, and the people who will use the solution. It is about making decisions that balance technical constraints with human factors, and about delivering a product that is not only functional but also usable and trustworthy.",
+      ),
       p(
         "Most of my projects, at INSA Lyon or elsewhere, are academic or client work. Building something that active pilots rely on to secure a takeoff is a different kind of responsibility, and it is the project that reminded me most clearly why I chose computer engineering.",
       ),
@@ -114,52 +161,6 @@ export const projects: Project[] = [
     links: {
       demo: "https://mtow-fac.vercel.app",
       repo: "https://github.com/sebasl10/mtow-c295",
-    },
-  },
-  {
-    slug: "recipe-vault",
-    title: "Recipe Vault",
-    summary: "A recipe manager with full-text search and shopping-list generation.",
-    context: [p("TODO: Replace with the real context for this project.")],
-    solution: [p("TODO: Your approach and the decisions behind it.")],
-    outcome: [p("TODO: Result, impact, or lessons learned.")],
-    images: projectImages("recipe-vault", ["Recipe Vault search results page"]),
-    tech: ["react", "typescript", "mysql", "tailwindcss"],
-    featured: true,
-    year: 2024,
-    links: {
-      demo: "https://example.com",
-      repo: "https://github.com/TODO/recipe-vault",
-    },
-  },
-  {
-    slug: "transit-map",
-    title: "Transit Map",
-    summary: "An interactive map of local transit routes with live arrival times.",
-    context: [p("TODO: Replace with the real context for this project.")],
-    solution: [p("TODO: Your approach and the decisions behind it.")],
-    outcome: [p("TODO: Result, impact, or lessons learned.")],
-    images: projectImages("transit-map", ["Transit Map showing routes over a city map"]),
-    tech: ["javascript", "python", "fastapi", "postgresql"],
-    featured: false,
-    year: 2024,
-    links: {
-      repo: "https://github.com/TODO/transit-map",
-    },
-  },
-  {
-    slug: "portfolio-site",
-    title: "This Portfolio",
-    summary: "The site you are looking at: a static Next.js build with a data-driven content layer.",
-    context: [p("TODO: Replace with the real context for this project.")],
-    solution: [p("TODO: Your approach and the decisions behind it.")],
-    outcome: [p("TODO: Result, impact, or lessons learned.")],
-    images: projectImages("portfolio-site", ["Home page of this portfolio"]),
-    tech: ["nextdotjs", "typescript", "tailwindcss", "react"],
-    featured: false,
-    year: 2026,
-    links: {
-      repo: "https://github.com/TODO/portfolio",
     },
   },
 ];
