@@ -1,95 +1,213 @@
+import { list, p, projectImages } from "@/lib/content";
 import type { Project } from "@/lib/types";
 
 export const projects: Project[] = [
   {
-    slug: "task-flow",
-    title: "TaskFlow",
-    summary: "A collaborative task board with real-time updates and offline support.",
-    context:
-      "TODO — Replace with the real brief. Who was this for, what did they need, and what was your role on it? If it was a personal project, say what problem of your own it solved.",
-    problem:
-      "TODO — The hard part. What made this more than CRUD? Concurrency, scale, a gnarly integration, an unclear spec, a performance ceiling?",
-    solution:
-      "TODO — How you solved it, and the two or three decisions you would defend in an interview. Name trade-offs you consciously accepted.",
-    outcome:
-      "TODO — What shipped and what it changed. Numbers if you have them; otherwise what you learned and would do differently.",
-    image: "/projects/task-flow.png",
-    imageAlt: "TaskFlow board view showing columns of task cards",
-    tech: ["nextdotjs", "typescript", "postgresql", "tailwindcss"],
+    slug: "comant-chatbot",
+    title: "Comant Chatbot",
+    summary: "An AI chatbot for CoreTechnologie's internal ticket management tool, letting employees search, explore and analyze tickets through natural language.",
+    context: [
+      p(
+        "For my fourth-year internship in CoreTechnologie, the goal was to add an AI chatbot to Comant, the company's internal ticket management tool. From a single natural-language request, the chatbot had to support three main capabilities: searching tickets in the database using specific filters (project, product, client, assignee, date), performing a semantic search to surface tickets related to a topic described by the user, and returning the results of a requested statistic as a table or an appropriate chart.",
+      ),
+      p(
+        "The whole system had to run on infrastructure the company controlled, which meant relying on an open-source AI model deployed locally rather than an external API.",
+      ),
+    ],
+    solution: [
+      p(
+        "I built a chat interface inside Comant, backed by a dedicated FastAPI service holding all the chatbot logic: user messages are sent to this API, which returns the response.",
+      ),
+      p("Key features I put in place:"),
+      list([
+        "<strong>Multi-agent architecture</strong> : Using PydanticAI, I designed an orchestrator agent that receives the user's message and delegates it to the right specialized agent (filter search, semantic search, statistics, conversational or memory agent).",
+        "<strong>Local model deployment</strong> : The agents run on an AI model deployed locally on the company's servers with Ollama. I evaluated several european open-source models to find the one that performed best on the available hardware while staying within the RAM budget.",
+        "<strong>Agent design</strong> : Each agent has its own system prompt describing its task and a dedicated set of tools to interact with the application's database and the vector database.",
+        "<strong>Text-to-SQL</strong> : The filter search and statistics agents translate natural-language requests into SQL queries, which are then executed against the application's database to retrieve the relevant results.",
+        "<strong>Persistent memory</strong> : A memory agent identifies corrections or clarifications made by users and stores them in a vector database (ChromaDB). At runtime, each agent retrieves the memories that are semantically closest to the current request and injects them into its system prompt to refine its behavior.",
+        "<strong>Semantic search</strong> : I embedded the content of every ticket into ChromaDB, which lets the system find tickets that are semantically close to a topic the user is searching for, beyond simple keyword matching.",
+        "<strong>Dual-layer results display</strong> : Ticket search results and statistics are rendered directly in the application's interface (as tables or charts), while the chat only returns a concise natural-language summary of the results. This allows keeping the conversation readable while the detailed data lives where users expect it.",
+        "<strong>Iterative prompt tuning</strong> : Once real users started using the chatbot, I refined each agent's system prompt with more precise instructions and more relevant examples based on observed failure cases.",
+        "<strong>Modularity</strong> : The architecture was built to make it easy to add new capabilities or new specialized agents later on.",
+      ]),
+    ],
+    outcome: [
+      p(
+        "Employees can now find tickets far faster, using whichever filters or topics they care about, instead of searching manually. Project leads can request statistics directly through the chatbot and get results visualized as tables or charts, which helps them track project progress, monitor time spent by employees, and estimate team efficiency.",
+      ),
+      p(
+        "This project was a deep dive into AI agents, tool use, memory systems, local model deployment, and retrieval-augmented architectures built on vector databases, and into how these pieces come together to automate and simplify real business processes.",
+      ),
+      p(
+        "Working on this project also meant spending time with the people who would actually use it (project leads and support employees who were not developers). Turning their sometimes vague use cases into precise, well-scoped features required asking the right questions and iterating on their feedback, which turned out to be as important as the technical implementation itself.",
+      ),
+      
+      p(
+        "Finally, deploying the model locally with Ollama, was a decision reflected the company's requirement to keep sensitive internal data on its own infrastructure. This gave me hands-on experience with the tradeoffs of self-hosting an LLM versus relying on a SaaS provider, from model selection to resource management.",
+      ),
+    ],
+    images: projectImages("comant-chatbot", [
+      "Comant chatbot interface",
+    ]),
+    tech: ["python", "fastapi", "pydanticai", "ollama", "chromadb", "javascript"],
+    featured: true,
+    year: 2026,
+    links: {
+      demo: "",
+      repo: "",
+    },
+  },
+  {
+    slug: "future-check",
+    title: "FutureCheck",
+    summary: "An online test that evaluates users's ability to anticipate and shape their future.",
+    context: [
+      p(
+        "I was brought on as a contributor to work on this project by ETIC, INSA Lyon's junior enterprise, alongside one other collaborator. The project was proposed by Fondation 2100, a foresight foundation operating under the aegis of the Fondation CNRS. The goal was to design a web application allowing anyone to assess their ability to anticipate, project themselves into, and act on the future, through a 10-question questionnaire adapted from the GFRI (Global Foresight Readiness Index), with the broader aim of raising public awareness about foresight and its role in everyday decision-making.",
+      ),
+    ],
+    solution: [
+      p(
+        "A web application where visitors go through a guided journey: an introduction and consent screen, a few optional profile questions, then ten questions. At the end, they get a score placed on one of five maturity levels, a downloadable PDF summarizing their result, and a curated set of resources to keep exploring the topic.",
+      ),
+      p("Key features I put in place:"),
+      list([
+        "<strong>Design</strong> : The interface follows Fondation 2100's graphic identity and style guide, so the experience feels consistent with their existing brand.",
+        "<strong>Questionnaire and scoring</strong> : Ten questions with a clean, focused interface designed to be completed in a couple of minutes. The answers are turned into a score and a maturity level",
+        "<strong>Database</strong> : Responses are stored anonymously to help the foundation analyze trends. No IP addresses, no cookies, no tracking, and data is automatically deleted after five years.",
+        "<strong>11 languages</strong> : The whole site is fully translated into French, English, Spanish, Portuguese, Chinese, Japanese, Russian, Arabic, Hebrew, Greek and Swahili.",
+        "<strong>Content Management System (Sveltia CMS)</strong> : the foundation's team can edit the questions, the level descriptions and the resources themselves, through a simple admin interface, with no developer involved and nothing to maintain.",
+        "<strong>Resources section</strong> : hand-picked readings and references by the foundation, matched to the result of the test, so the experience ends with something actionable.",
+        "<strong>A downloadable PDF</strong> : The user can download a personalized summary of their result.",
+        "<strong>Deployment</strong> : The database and the application were deployed on Fondation 2100's OVH infrastructure.",
+      ]),
+    ],
+    outcome: [
+      p(
+        "This was my first project working directly with a client with no technical background. Our main contacts were the directors of Fondation 2100. It pushed me to communicate as an engineer using plain language, translating technical decisions and progress into terms that made sense to them.",
+      ),
+      p("Beyond development, I was responsible for most of the project management:"),
+      list([
+        "<strong>Planning</strong> : I broke the project down into phases (needs scoping, writing the questions and scoring methodology, mockups, development, and deployment), and defined the deliverables, effort estimates, and delivery schedule for each.",
+        "<strong>Team coordination</strong> : I split the tasks with my fellow contributor and organized our workflow.",
+        "<strong>Client communication</strong> : I ran regular meetings with the client to share progress and present intermediate deliverables.",
+        "<strong>Deployment</strong> : Working alongside Fondation 2100's technical director, I learned to deploy an application on OVHCloud.",
+      ]),
+      p(
+        "The client was very satisfied with the result, praising the quality of the work, the speed of our responses, and the attention to detail in every round of revisions.",
+      ),
+    ],
+    images: projectImages("future-check", [
+      "FutureCheck introduction screen with the Fondation 2100 branding, the test overview and the \"Commencer le test\" button",
+      "Optional profile step asking for age range, sector of activity, continent and professional status",
+      "One of the ten questionnaire questions, with five multiple-choice answers and a progress bar",
+      "Results screen showing a circular score gauge, the maturity level and a scale from Émergent to Proactif",
+    ]),
+    tech: ["nextdotjs", "react", "typescript", "mysql", "tailwindcss", "figma"],
+    featured: true,
+    year: 2026,
+    links: {
+      repo: "https://github.com/diegoaquinoh/2100-public",
+    },
+  },
+  {
+    slug: "comant-web-app",
+    title: "Comant",
+    summary: "An internal web application for project management, team organization and task distribution through tickets, used daily across CoreTechnologie.",
+    context: [
+      p(
+        "During a three-month full-stack internship at CoreTechnologie, I worked on Comant, the company's internal application for managing projects, organizing teams and distributing work through tickets. I joined the project shortly before its deployment on the company's servers, so my first weeks were spent fixing bugs and polishing details ahead of the release.",
+      ),
+      p(
+        "Once the application went live, my role shifted: the users were my own colleagues, and I gathered their feedback directly to identify pain points, improvements and new features worth building. I worked alongside my supervisor, splitting the tasks between us and agreeing on deadlines for each new feature we shipped.",
+      ),
+    ],
+    solution: [
+      p(
+        "Comant has a Symfony/PHP backend with an object-oriented domain model and a MySQL database, paired with a front end built to be immediately usable by non-technical colleagues.",
+      ),
+      p("What I built and worked on:"),
+      list([
+        "<strong>Backend architecture</strong> : Object-oriented PHP with the Symfony framework, with dedicated classes for tickets, users and projects, and full CRUD operations against a MySQL database.",
+        "<strong>Help section</strong> : A page where administrators can write and maintain documentation on how to use the application, its domain-specific vocabulary, and internal best practices.",
+        "<strong>Ticket search</strong> : A search page letting users combine filters (project, product, creator, assignee, and more) to find the tickets they need, with the ability to save a search and reuse it later.",
+        "<strong>Multi-view mode</strong> : Previously, selecting a ticket or a project opened its details in a new tab. I implemented a split layout where the list stays in the upper half of the page and the details render below, so users can browse through items and read their details without ever leaving the page.",
+        "<strong>Interface and UX</strong> : I mocked up interfaces in Figma before building them with HTML, CSS, JavaScript and Bootstrap. I paid attention to the details of the user experience, making sure that the application was easy to use and that the most important information was always visible.",
+      ]),
+    ],
+    outcome: [
+      p(
+        "What made this project valuable was the constant communication with the people actually using the application. Being able to talk directly to my colleagues meant I could hear their frustrations firsthand, and turn vague requests into concrete features that made their daily work easier.",
+      ),
+      p(
+        "This was also my first professional experience. I paid close attention to the quality of the code I delivered, following the practices my supervisor passed on to me, and I learned how code makes its way to production using Perforce as the version control system. Working to agreed deadlines forced me to organize my own time, and translating user requests into well-scoped features turned out to be as much of a skill as writing the code itself.",
+      ),
+      p(
+        "My supervisors were very satisfied with my work and valued the help at a moment when it counted: I joined right at deployment and through the first weeks of real usage, a demanding period where developers need to react quickly to whatever surfaces. The features I built were well received by my colleagues, who used them daily.",
+      ),
+    ],
+    images: projectImages("comant-web-app", [
+      "Comant ticket search page with filters",
+    ]),
+    tech: ["symfony", "php", "mysql", "javascript", "figma"],
     featured: true,
     year: 2025,
     links: {
-      demo: "https://example.com",
-      repo: "https://github.com/TODO/task-flow",
+      demo: "",
+      repo: "",
     },
   },
   {
-    slug: "pulse-analytics",
-    title: "Pulse Analytics",
-    summary: "A lightweight, privacy-first analytics dashboard for small sites.",
-    context: "TODO — Replace with the real context for this project.",
-    problem: "TODO — What made this technically interesting?",
-    solution: "TODO — Your approach and the decisions behind it.",
-    outcome: "TODO — Result, impact, or lessons learned.",
-    image: "/projects/pulse-analytics.png",
-    imageAlt: "Pulse Analytics dashboard with traffic charts",
-    tech: ["react", "typescript", "mongodb", "docker"],
-    featured: true,
-    year: 2025,
-    links: {
-      repo: "https://github.com/TODO/pulse-analytics",
-    },
-  },
-  {
-    slug: "recipe-vault",
-    title: "Recipe Vault",
-    summary: "A recipe manager with full-text search and shopping-list generation.",
-    context: "TODO — Replace with the real context for this project.",
-    problem: "TODO — What made this technically interesting?",
-    solution: "TODO — Your approach and the decisions behind it.",
-    outcome: "TODO — Result, impact, or lessons learned.",
-    image: "/projects/recipe-vault.png",
-    imageAlt: "Recipe Vault search results page",
-    tech: ["react", "typescript", "mysql", "tailwindcss"],
-    featured: true,
-    year: 2024,
-    links: {
-      demo: "https://example.com",
-      repo: "https://github.com/TODO/recipe-vault",
-    },
-  },
-  {
-    slug: "transit-map",
-    title: "Transit Map",
-    summary: "An interactive map of local transit routes with live arrival times.",
-    context: "TODO — Replace with the real context for this project.",
-    problem: "TODO — What made this technically interesting?",
-    solution: "TODO — Your approach and the decisions behind it.",
-    outcome: "TODO — Result, impact, or lessons learned.",
-    image: "/projects/transit-map.png",
-    imageAlt: "Transit Map showing routes over a city map",
-    tech: ["javascript", "python", "fastapi", "postgresql"],
-    featured: false,
-    year: 2024,
-    links: {
-      repo: "https://github.com/TODO/transit-map",
-    },
-  },
-  {
-    slug: "portfolio-site",
-    title: "This Portfolio",
-    summary: "The site you are looking at — a static Next.js build with a data-driven content layer.",
-    context: "TODO — Replace with the real context for this project.",
-    problem: "TODO — What made this technically interesting?",
-    solution: "TODO — Your approach and the decisions behind it.",
-    outcome: "TODO — Result, impact, or lessons learned.",
-    image: "/projects/portfolio-site.png",
-    imageAlt: "Home page of this portfolio",
-    tech: ["nextdotjs", "typescript", "tailwindcss", "react"],
+    slug: "mtow-fac",
+    title: "MTOW FAC",
+    summary: "A takeoff performance calculator used by Colombian Air Force pilots to determine the maximum takeoff weight of the C-295 aircraft.",
+    context: [
+      p(
+        "A captain of the Colombian Air Force reached out to me after an aircraft accident brought attention to a fragile part of the pre-flight routine: crews were computing the maximum takeoff weight (MTOW) of the C-295 aircraft by hand, reading values off printed performance charts and interpolating between them under time pressure. In aviation, a takeoff computation error does not forgive.",
+      ),
+      p(
+        "He explained the operational problem, and gave me the official performance data and the exact computation methods used by the Air Force for the C-295. My job was to turn that material into a tool that was fast enough to be used in the cockpit and faithful enough to be trusted: same inputs, same numbers as the charts, every time.",
+      ),
+    ],   
+    solution: [
+      p(
+        "An application the pilot opens, fills in with the conditions of the day, and reads a decision from. The pilot picks the aerodrome, enters the outside air temperature, the pressure altitude, the available runway length and the wind component, and states whether the runway is dry or wet. The application immediately returns the authorized takeoff weight, which factor is limiting it, the required runway length, and the other figures needed to validate the takeoff.",
+      ),
+      p("Key features I put in place:"),
+      list([
+        "<strong>Three takeoff modes</strong> : Normal takeoff, Short field takeoff, and CAPS 2017, which reads directly from the Air Force's technical charts. Each mode has its own data, its own thresholds and its own rules.",
+        "<strong>Calculation engine</strong> : The engine reproduces the manual procedure step by step using the official formulas and tables. It is fully typed, versioned, and tested, so the results are always correct and traceable to the source.",
+        "<strong>Limiting factor and operational status</strong> : Beyond the number, the application tells the pilot why the weight is limited (runway, climb gradient, both, or neither) and shows a color indicator.",
+        "<strong>Data extraction from the official spreadsheets</strong> : The charts were delivered as Excel workbooks. I converted them into typed, versioned data tables embedded in the application.",
+        "<strong>Cockpit-oriented interface</strong> : Dark theme, large touch targets, high-contrast readouts, and results laid out so the decisive number is the first thing seen.",
+        "<strong>One codebase, three platforms</strong> : iOS, Android and browser from the same source. In practice it is used as a web application: no installation, no app store, and an update reaching every pilot instantly.",
+        "<strong>Deployment</strong> : Deployed on Vercel as a static web build, connected to the repository so every change is published automatically.",
+      ]),
+    ],
+    outcome: [
+      p(
+        "The captain uses the application on a daily basis. It then spread on its own: first to the pilots of his crew, then to other crews. What used to take several minutes of manual chart reading, with a real risk of error, now takes a few seconds.",
+      ),
+      p (
+        "This was also a good opportunity for me to work in a domain I did not know. Since I had no aviation background, a big part of the work was reading the Air Force's charts and procedures until I could state the rule precisely enough to encode it, and going back to the pilot whenever a chart was ambiguous, rather than guessing."
+      ),
+      p(
+        "The project was a reminder that software engineering is not just about writing code. It is about understanding the problem, the context, and the people who will use the solution. It is about making decisions that balance technical constraints with human factors, and about delivering a product that is not only functional but also usable and trustworthy.",
+      ),
+      p(
+        "Most of my projects, at INSA Lyon or elsewhere, are academic or client work. Building something that active pilots rely on to secure a takeoff is a different kind of responsibility, and it is the project that reminded me most clearly why I chose computer engineering.",
+      ),
+    ],
+    images: projectImages("mtow-fac", [
+      "MTOW FAC dashboard with faculty activity charts",
+      "MTOW FAC dashboard with faculty activity charts",
+    ]),
+    tech: ["nextdotjs", "react", "typescript", "tailwindcss"],
     featured: false,
     year: 2026,
     links: {
-      repo: "https://github.com/TODO/portfolio",
+      demo: "https://mtow-fac.vercel.app",
+      repo: "https://github.com/sebasl10/mtow-c295",
     },
   },
 ];
@@ -100,4 +218,4 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-export const projectTechSlugs = [...new Set(projects.flatMap((p) => p.tech))];
+export const projectTechSlugs = [...new Set(projects.flatMap((project) => project.tech))];

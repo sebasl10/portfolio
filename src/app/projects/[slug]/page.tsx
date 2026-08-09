@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LuArrowLeft, LuArrowUpRight, LuExternalLink } from "react-icons/lu";
 import { SiGithub } from "react-icons/si";
+import { ProjectGallery } from "@/components/project/ProjectGallery";
+import { RichText } from "@/components/ui/RichText";
 import { TechPill } from "@/components/ui/TechPill";
 import { getProject, projects } from "@/data/projects";
-import type { Project } from "@/lib/types";
+import type { ContentBlock, Project } from "@/lib/types";
 
 type Params = { slug: string };
 
@@ -32,14 +33,13 @@ export async function generateMetadata({
     openGraph: {
       title: project.title,
       description: project.summary,
-      images: [{ url: project.image, alt: project.imageAlt }],
+      images: [{ url: project.images[0].src, alt: project.images[0].alt }],
     },
   };
 }
 
 const sections = [
   { key: "context", label: "Context" },
-  { key: "problem", label: "The problem" },
   { key: "solution", label: "What I built" },
   { key: "outcome", label: "Outcome" },
 ] as const satisfies ReadonlyArray<{ key: keyof Project; label: string }>;
@@ -105,39 +105,29 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             </a>
           ) : null}
         </div>
+
+        {/* Tech pills live here now, not in a side column: a right-hand
+            sidebar was eating into the reading width of the content below. */}
+        <ul className="flex flex-wrap gap-1.5 border-t border-border pt-5">
+          {project.tech.map((techSlug) => (
+            <li key={techSlug}>
+              <TechPill slug={techSlug} size="md" />
+            </li>
+          ))}
+        </ul>
       </header>
 
-      <div className="relative mt-10 aspect-16/10 w-full overflow-hidden rounded-2xl border border-border bg-surface-2">
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          fill
-          sizes="(min-width: 896px) 896px, 100vw"
-          priority
-          className="object-cover"
-        />
+      <div className="mt-10">
+        <ProjectGallery images={project.images} />
       </div>
 
-      <div className="mt-12 grid gap-10 md:grid-cols-[1fr_14rem] md:items-start">
-        <div className="flex flex-col gap-10">
-          {sections.map(({ key, label }) => (
-            <section key={key} className="flex flex-col gap-3">
-              <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{label}</h2>
-              <p className="text-base leading-relaxed text-pretty">{project[key] as string}</p>
-            </section>
-          ))}
-        </div>
-
-        <aside className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 md:sticky md:top-24">
-          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Built with</h2>
-          <ul className="flex flex-wrap gap-1.5">
-            {project.tech.map((techSlug) => (
-              <li key={techSlug}>
-                <TechPill slug={techSlug} />
-              </li>
-            ))}
-          </ul>
-        </aside>
+      <div className="mt-12 flex flex-col gap-10">
+        {sections.map(({ key, label }) => (
+          <section key={key} className="flex flex-col gap-3">
+            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{label}</h2>
+            <RichText blocks={project[key] as ContentBlock[]} />
+          </section>
+        ))}
       </div>
     </article>
   );

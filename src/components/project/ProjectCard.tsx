@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { LuArrowUpRight } from "react-icons/lu";
+import { FittedImage } from "@/components/ui/FittedImage";
 import { TechIcon } from "@/components/ui/TechPill";
 import type { Project } from "@/lib/types";
 
@@ -22,15 +22,13 @@ export function ProjectCard({
       href={`/projects/${project.slug}`}
       className={`group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-accent hover:shadow-lift ${className}`}
     >
-      <div className="relative aspect-16/10 w-full overflow-hidden bg-surface-2">
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          fill
+      <div className="relative aspect-[2938/1666] w-full overflow-hidden bg-surface-2">
+        <FittedImage
+          src={project.images[0].src}
+          alt={project.images[0].alt}
           sizes="(min-width: 1024px) 42vw, (min-width: 640px) 50vw, 100vw"
           priority={priority}
-          loading={priority ? undefined : "lazy"}
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
         <span className="absolute right-3 top-3 rounded-full border border-border bg-bg/80 px-2.5 py-1 font-mono text-[0.6875rem] text-muted backdrop-blur-sm">
           {project.year}

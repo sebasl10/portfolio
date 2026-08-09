@@ -15,6 +15,6 @@ export const stack: TechCategory[] = [
   },
   {
     name: "Tools",
-    items: ["git", "github", "pydanticai", "ollama", "docker", "vscode"],
+    items: ["git", "github", "pydanticai", "ollama", "docker", "vscode", "figma"],
   },
 ];
