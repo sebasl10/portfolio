@@ -28,7 +28,8 @@ export type TechSlug =
   | "pydanticai"
   | "ollama"
   | "docker"
-  | "vscode";
+  | "vscode"
+  | "figma";
 
 export type TechCategory = {
   name: string;

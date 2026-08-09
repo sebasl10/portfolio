@@ -103,11 +103,58 @@ export const projects: Project[] = [
       "One of the ten questionnaire questions, with five multiple-choice answers and a progress bar",
       "Results screen showing a circular score gauge, the maturity level and a scale from Émergent to Proactif",
     ]),
-    tech: ["nextdotjs", "react", "typescript", "mysql", "tailwindcss"],
+    tech: ["nextdotjs", "react", "typescript", "mysql", "tailwindcss", "figma"],
     featured: true,
     year: 2026,
     links: {
       repo: "https://github.com/diegoaquinoh/2100-public",
+    },
+  },
+  {
+    slug: "comant-web-app",
+    title: "Comant",
+    summary: "An internal web application for project management, team organization and task distribution through tickets, used daily across CoreTechnologie.",
+    context: [
+      p(
+        "During a three-month full-stack internship at CoreTechnologie, I worked on Comant, the company's internal application for managing projects, organizing teams and distributing work through tickets. I joined the project shortly before its deployment on the company's servers, so my first weeks were spent fixing bugs and polishing details ahead of the release.",
+      ),
+      p(
+        "Once the application went live, my role shifted: the users were my own colleagues, and I gathered their feedback directly to identify pain points, improvements and new features worth building. I worked alongside my supervisor, splitting the tasks between us and agreeing on deadlines for each new feature we shipped.",
+      ),
+    ],
+    solution: [
+      p(
+        "Comant has a Symfony/PHP backend with an object-oriented domain model and a MySQL database, paired with a front end built to be immediately usable by non-technical colleagues.",
+      ),
+      p("What I built and worked on:"),
+      list([
+        "<strong>Backend architecture</strong> : Object-oriented PHP with the Symfony framework, with dedicated classes for tickets, users and projects, and full CRUD operations against a MySQL database.",
+        "<strong>Help section</strong> : A page where administrators can write and maintain documentation on how to use the application, its domain-specific vocabulary, and internal best practices.",
+        "<strong>Ticket search</strong> : A search page letting users combine filters (project, product, creator, assignee, and more) to find the tickets they need, with the ability to save a search and reuse it later.",
+        "<strong>Multi-view mode</strong> : Previously, selecting a ticket or a project opened its details in a new tab. I implemented a split layout where the list stays in the upper half of the page and the details render below, so users can browse through items and read their details without ever leaving the page.",
+        "<strong>Interface and UX</strong> : I mocked up interfaces in Figma before building them with HTML, CSS, JavaScript and Bootstrap. I paid attention to the details of the user experience, making sure that the application was easy to use and that the most important information was always visible.",
+      ]),
+    ],
+    outcome: [
+      p(
+        "What made this project valuable was the constant communication with the people actually using the application. Being able to talk directly to my colleagues meant I could hear their frustrations firsthand, and turn vague requests into concrete features that made their daily work easier.",
+      ),
+      p(
+        "This was also my first professional experience. I paid close attention to the quality of the code I delivered, following the practices my supervisor passed on to me, and I learned how code makes its way to production using Perforce as the version control system. Working to agreed deadlines forced me to organize my own time, and translating user requests into well-scoped features turned out to be as much of a skill as writing the code itself.",
+      ),
+      p(
+        "My supervisors were very satisfied with my work and valued the help at a moment when it counted: I joined right at deployment and through the first weeks of real usage, a demanding period where developers need to react quickly to whatever surfaces. The features I built were well received by my colleagues, who used them daily.",
+      ),
+    ],
+    images: projectImages("comant-web-app", [
+      "Comant ticket search page with filters",
+    ]),
+    tech: ["symfony", "php", "mysql", "javascript", "figma"],
+    featured: true,
+    year: 2025,
+    links: {
+      demo: "",
+      repo: "",
     },
   },
   {
@@ -156,7 +203,7 @@ export const projects: Project[] = [
       "MTOW FAC dashboard with faculty activity charts",
     ]),
     tech: ["nextdotjs", "react", "typescript", "tailwindcss"],
-    featured: true,
+    featured: false,
     year: 2026,
     links: {
       demo: "https://mtow-fac.vercel.app",

@@ -4,6 +4,7 @@ import {
   SiCss,
   SiDocker,
   SiFastapi,
+  SiFigma,
   SiGit,
   SiGithub,
   SiHtml5,
@@ -75,6 +76,7 @@ export const TECH: Record<TechSlug, TechMeta> = {
   ollama: { label: "Ollama", Icon: SiOllama, color: "#E8EAF0" },
   docker: { label: "Docker", Icon: SiDocker, color: "#2496ED" },
   vscode: { label: "VS Code", Icon: VscVscode, color: "#007ACC" },
+  figma: { label: "Figma", Icon: SiFigma, color: "#F24E1E" },
 };
 
 export function getTech(slug: TechSlug): TechMeta {
