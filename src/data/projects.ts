@@ -47,7 +47,13 @@ export const projects: Project[] = [
       ),
     ],
     images: projectImages("comant-chatbot", [
-      "Comant chatbot interface",
+      "Comant chatbot architecture",
+      "Comant chatbot salutation",
+      "Comant chatbot ticket research",
+      "Comant chatbot ticket research affinage",
+      "Comant chatbot semantic research",
+      "Comant chatbot statistics ",
+      "Comant chatbot memory management",
     ]),
     tech: ["python", "fastapi", "pydanticai", "ollama", "chromadb", "javascript"],
     featured: true,
@@ -147,7 +153,12 @@ export const projects: Project[] = [
       ),
     ],
     images: projectImages("comant-web-app", [
-      "Comant ticket search page with filters",
+      "Comant landing page",
+      "Comant research page",
+      "Comant create research page",
+      "Comant multiview ticket's list and details",
+      "Comant help page",
+      "Comant article from help page",
     ]),
     tech: ["symfony", "php", "mysql", "javascript", "figma"],
     featured: true,
@@ -231,7 +242,7 @@ export const projects: Project[] = [
         "<strong>Product variations</strong> : The core of the product page was handling variations (size, colour, material) where a single product exists in many purchasable combinations, each with its own stock and availability. Modelling this cleanly was the most demanding part of the feature.",
         "<strong>Product lifecycle</strong> : Full creation, editing and deletion flows for products, designed so that store managers could maintain the catalogue themselves without any technical support.",
         "<strong>Payment history</strong> : A record of every transaction with its receipt, covering both online orders and in-person sales at the store, so the team has a single, reliable view of everything sold rather than two disconnected sources of truth.",
-        "<strong>Management dashboard</strong> : I helped design the landing page for managers, surfacing the figures they actually act on. For example : best-selling products, total sales, most recent orders, and products running low on stock.",
+        "<strong>Management dashboard</strong> : I designed the landing page for managers, surfacing the figures they actually act on. For example : best-selling products, total sales, most recent orders, and products running low on stock.",
       ]),
     ],
     outcome: [
@@ -262,6 +273,52 @@ export const projects: Project[] = [
     links: {
       demo: "",
       repo: "https://gitlab.com/sia-insa-lyon/BdEINSALyon/insashop.git",
+    },
+  },
+  {
+    slug: "filmograph-if",
+    title: "Filmograph'IF",
+    summary: "A semantic web explorer that maps the collaborations between actors and directors, querying DBpedia with SPARQL and using a locally hosted LLM.",
+    context: [
+      p(
+        "Filmograph'IF was a five-person team project built around a single question: how do you make the semantic web usable by someone who has never written a query? DBpedia holds a vast, structured description of cinema (films, actors, directors) but reaching it means writing SPARQL, and reading the answer means parsing raw result tables.",
+      ),
+      p(
+        "Our goal was to sit an interface on top of that, so the user can give the name of an actor or a director, and get back a picture of their career and the people they have worked with, without ever seeing a query.",
+      ),
+    ],
+    solution: [
+      p(
+      "We built an API with FastAPI. The user enters the name of an actor or a director, and the application queries DBpedia in SPARQL to retrieve their filmography along with their collaborators, meaning the actors a director has worked with, or the directors an actor has worked for. The results are then presented in three complementary ways:",
+    ),
+    list([
+      "<strong>Summary card</strong> : A structured view listing the person's films and the actors or directors they have collaborated with.",
+      "<strong>Collaboration graph</strong> : An interactive graph rendering the links between actors, films and directors, which makes recurring partnerships visible at a glance in a way a list cannot.",
+      "<strong>LLM-generated synthesis</strong> : An optional step that hands the SPARQL results to an LLM, which turns them into a written summary highlighting notable films and the people this person has worked with most often. The model is llama3:70b, hosted on the LIRIS laboratory's servers, which we called through the OpenAI Python library by pointing it at the OpenAI-compatible endpoint the server exposes.",
+    ]),
+    ],
+    outcome: [
+      p(
+        "This was the first project where I integrated AI into a real application. I learned that structuring the data you feed the mode and phrasing the instruction precisely, are what determine the quality of the result, far more than the model itself."
+      ),
+      p(
+        "It was also my first real contact with the semantic web. Writing SPARQL against DBpedia meant learning to think in terms of triples and ontologies rather than tables and joins, and dealing with the reality of open knowledge bases (inconsistent labels, missing properties, and entities that exist under several forms).",
+      ),
+      p(
+        "Working as a team of five on a short project meant splitting the work along clear boundaries, like querying, visualization, AI synthesis and interface. We had to agree on the data structures that connected them early, so the pieces would fit together at the end.",
+      ),
+    ],
+    images: projectImages("filmograph-if", [
+      "Filmograph'IF landing page",
+      "Filmograph'IF AI recap",
+      "Filmograph'IF results graph",
+    ]),
+    tech: ["python", "fastapi"],
+    featured: false,
+    year: 2025,
+    links: {
+      demo: "",
+      repo: "https://github.com/nicocalu/cineConnect",
     },
   },
 ];
